@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* จัดกลางแนวนอน */
+        }
+        header {
+            background: #99ffc0;
+            color: #000000;
+            padding: 40px 0;
+            border-radius: 10px; /* มุมโค้ง */
+            text-align: center;
+            width: 100%; /* ให้กว้างเต็มจอ */
+        }
+        nav {
+            margin: 20px 0;
+            text-align: center; /* จัดกลาง */
+        }
+        nav a {
+            margin: 0 20px;
+            background-color: #99ffc0;
+            color: #000000;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px; /* เพิ่มพื้นที่รอบลิงก์ */
+            border-radius: 5px; /* มุมโค้ง */
+            transition: all 0.3s; /* เพิ่มการเคลื่อนไหว */
+        }
+        nav a:hover {
+            text-decoration: none;
+            border: 2px solid #007BFF; /* เพิ่มกรอบเมื่อชี้เมาส์ */
+            background-color: rgba(0, 123, 255, 0.1); /* เปลี่ยนสีพื้นหลัง */
+        }
+        .content {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 900px; /* ความกว้างสูงสุด */
+            width: 100%; /* กว้างเต็มจอ */
+            text-align: center; /* จัดกลางข้อความ */
+        }
+        #map {
+            height: 600px;
+            width: 100%; /* ให้กว้างเต็มจอ */
+            border-radius: 5px; /* มุมโค้ง */
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Geography Map</h1>
+    </header>
+    
+    <nav>
+        <a href="../../../H/Home.html">Home</a>
+        <a href="../../../H/Selectdata/Profile/My_profile.html">My profile</a>
+        <a href="../../Selectdata/Map/Map.html">Map</a>
+        <a href="../../Selectdata/Map2/Map2.html">Map2</a>
+        <a href="../../Selectdata/Timetable/Timetable.html">ตารางเรียน</a>
+        <a href="../../Selectdata/Submission_Schedule/Submission_Schedule.html">ตารางส่งงาน</a>
+    </nav>
+
+    <div class="content">
+        <div id="map"></div>
+    </div>
+
+    <footer>
+        <p>© 2024 เว็บไซต์ของคุณ</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        var mapid = L.map("map").setView(
+        [16.748096111240375, 100.19190140918364],
+        16
+      );
+
+      L.tileLayer("http://{s}.google.com/vt?lyrs=s,h&x={x}&y={y}&z={z}", {
+        subdomains: ["mt0", "mt1", "mt2", "mt3"],
+      }).addTo(mapid);
+
+      // Add Layers
+      var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "© OpenStreetMap",
+      });
+
+      var osmHOT = L.tileLayer(
+        "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+        {
+          maxZoom: 19,
+          attribution:
+            "© OpenStreetMap contributors, Tiles style by Humanitarian OpenStreetMap Team hosted by OpenStreetMap France",
+        }
+      );
+
+      var googleHybrid = L.tileLayer(
+        "http://{s}.google.com/vt?lyrs=s,h&x={x}&y={y}&z={z}",
+        {
+          maxZoom: 20,
+          subdomains: ["mt0", "mt1", "mt2", "mt3"],
+        }
+      );
+
+      var googleSat = L.tileLayer(
+        "http://{s}.google.com/vt?lyrs=s&x={x}&y={y}&z={z}",
+        {
+          maxZoom: 20,
+          subdomains: ["mt0", "mt1", "mt2", "mt3"],
+        }
+      );
+
+        // Markers
+        var markers = L.layerGroup([
+            L.marker([16.768001487424137, 100.20012469269854]).bindPopup("ส้มตำป้า"),
+            L.marker([16.764036691682662, 100.21742397204783]).bindPopup("แอนส้มตำริมทาง"),
+            L.marker([16.75955051885334, 100.20524235020815]).bindPopup("อีสานตำนัว"),
+            L.marker([16.757752374071732, 100.20569129662888]).bindPopup("ส้มตำฅนร้อยเอ็ด"),
+            L.marker([16.75504022796712, 100.20440383633088]).bindPopup("ตำยำนัว มน."),
+            L.marker([16.7564508236523, 100.19303207872147]).bindPopup("ลานอีสาน@มอนอ"),
+            L.marker([16.75551783502182, 100.19480035927874]).bindPopup("เจ๊เดือน ส้มตำ ครัววินเทจ"),
+            L.marker([16.754031954797032, 100.19703777549411]).bindPopup("ตำซวดลวด"),
+            L.marker([16.751440275381324, 100.19988867697566]).bindPopup("ส้มตำเเสบปาก"),
+            L.marker([16.7494617148951, 100.19616444494277]).bindPopup("อิสานแซบนัวร์"),
+            L.marker([16.74609192617455, 100.19702275188584]).bindPopup("เจ๊จุ๋มตำแซ่บ"),
+            L.marker([16.744941252948202, 100.2014859476886]).bindPopup("ตำนัวสากกระดกครกกระจาย"),
+            L.marker([16.75073564376501, 100.20303090004619]).bindPopup("ร้านส้มตำลาบกาฬสินธุ์"),
+            L.marker([16.75974857807708, 100.20249347273321]).bindPopup("ไก่ย่างส้มตำ-ลาบอุบลฯ"),
+            L.marker([16.754565339844888, 100.20987333763355]).bindPopup("ส้มตำแซ่บนัวริมน่าน"),
+            L.marker([16.75112704727148, 100.20877267322055]).bindPopup("90ส้มตำไก่ย่าง")
+        ]).addTo(mapid); // เพิ่ม markers ลงในแผนที่
+
+        // Circle
+        var circle = L.circle([16.746384858930156, 100.19618076512488], {
+            color: "red",
+            fillColor: "#f03",
+            fillOpacity: 0.5,
+            radius: 50,
+        }).addTo(mapid); // เพิ่ม circle ลงในแผนที่
+
+        // Polygon
+        var polygon = L.polygon([
+            [16.74725463494677, 100.19631875449471],
+            [16.74552107388128, 100.19729786510098],
+            [16.74477601256646, 100.19585195487899],
+            [16.746522333284922, 100.19490568660406],
+        ]).addTo(mapid); // เพิ่ม polygon ลงในแผนที่
+
+        // Polyline
+        var polyline = L.polyline([
+            [16.74171476551383, 100.19583389109874],
+            [16.74040854912896, 100.1936478248414],
+            [16.742242003934987, 100.19255394634655],
+        ]).addTo(mapid); // เพิ่ม polyline ลงในแผนที่
+
+        // // Add scale control
+        // L.control.scale({ position: "bottomright" }).addTo(mapid);
+
+        // // Add mouse position
+        // L.control.mousePosition().addTo(mapid);
+
+        // Define baseMaps and overlayMaps
+        var baseMaps = {
+            "OpenStreetMap": osm
+        };
+
+        var overlayMaps = {
+            "Markers": markers,
+            "Circle": circle,
+            "Polygon": polygon,
+            "Polyline": polyline,
+        };
+
+        L.control.layers(baseMaps, overlayMaps).addTo(mapid);
+    </script>
+</body>
+</html>

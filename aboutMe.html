@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aboutMe</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #0f0a0f;
+        font-family: Arial, sans-serif;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 24px;
+        font-weight: bold;
+        padding: 10px 20px;
+        color: rgb(171, 168, 183);
+      }
+
+      .header2 {
+        font-size: 15px;
+        padding: 10px 20px;
+        background-color: #0f0a0f;
+        margin-right: 10px;
+        border-radius: 5px;
+      }
+      .header2:hover {
+        background-color: #c7c0c7;
+      }
+      a {
+        color: rgb(245, 240, 245);
+        text-decoration: none;
+      }
+      .map-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .nav {
+        display: flex;
+      }
+      .content {
+        max-width: 1000px; /* ขยายความกว้าง */
+        margin: 40px auto; /* เพิ่มระยะห่างจากขอบ */
+        display: flex;
+        /* เปลี่ยนสีพื้นหลังข้อความ เป็นสีน้ำเงินเข้ม */
+        background-color: #001f3f;
+        border-radius: 15px; /* ให้โค้งมนมากขึ้น */
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* shadow ใหญ่ขึ้น */
+        overflow: hidden;
+        /* เปลี่ยนสีข้อความให้อ่านง่ายขึ้น */
+        color: #e0e8f0;
+      }
+
+      /* รูปโปรไฟล์ */
+      .content .img {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        /* เปลี่ยนสีพื้นหลังรูปภาพ */
+        background-color: #4a6c90;
+      }
+
+      .content .img img {
+        width: 350px; /* ขยายรูปให้ใหญ่ขึ้น */
+        height: auto;
+        border-radius: 15px;
+        /* เปลี่ยนสีขอบรูปภาพให้เข้ากับพื้นหลังข้อความใหม่ */
+        border: 4px solid #001f3f;
+      }
+
+      /* ข้อมูลทางขวา */
+      .content .text {
+        flex: 2;
+        padding: 40px 30px; /* ขยาย padding */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px; /* เพิ่มระยะระหว่างบรรทัด */
+      }
+
+      /* จัดข้อมูลแต่ละบรรทัด */
+      .content .text div {
+        display: flex;
+        justify-content: space-between;
+        font-size: 18px; /* ตัวอักษรใหญ่ขึ้น */
+      }
+
+      .content .text span:first-child {
+        font-weight: bold;
+      }
+
+      /* Responsive สำหรับมือถือ */
+      @media (max-width: 768px) {
+        .content {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .content .text {
+          padding: 30px 20px;
+          width: 100%;
+        }
+
+        .content .img {
+          width: 100%;
+          padding: 20px 0;
+        }
+
+        .content .img img {
+          width: 280px; /* ปรับรูปให้พอดีกับมือถือ */
+        }
+
+        .content .text div {
+          font-size: 16px; /* ลดขนาดตัวอักษรบนมือถือ */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <img src="map_icon.png" alt="" width="35px" height="35px" />
+        </div>
+        <div>WEB GIS ภัทรพล ภาคแก้ว</div>
+      </div>
+      <div class="nav">
+        <div class="header2">
+          <a href="./map.html">กลับหน้าหลัก</a>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="img">
+        <img src="me.png" alt="" width="500px" />
+      </div>
+      <div class="text">
+        <div><span>ชื่อ</span><span>ภัทรพล ภาคแก้ว</span></div>
+        <div><span>รหัสนิสิต</span><span>66164423</span></div>
+        <div><span>งานอดิเลก</span><span>เล่นเกม ดูหนัง ฟังเพลง</span></div>
+        <div>
+          <span>ความฝัน</span> <span>อยากเรียนจบและอยากไปเที่ยวต่างประเทศ</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

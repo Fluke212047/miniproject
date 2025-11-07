@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>homepage</title>
+    <!-- leaflet -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      #map {
+        height: 590px;
+        width: 100%;
+        border-radius: 5px;
+      }
+
+      .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #08060f;
+        font-family: Arial, sans-serif;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 24px;
+        font-weight: bold;
+        padding: 10px 20px;
+        color: rgb(197, 197, 200);
+      }
+
+      .header2 {
+        font-size: 15px;
+        padding: 10px 20px;
+        background-color: #0f070e;
+        margin-right: 10px;
+        border-radius: 5px;
+      }
+      .header2:hover {
+        background-color: #0f0a0f;
+      }
+      a {
+        color: rgb(245, 240, 245);
+        text-decoration: none;
+      }
+      .map-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .nav {
+        display: flex;
+      }
+
+      .header3 {
+        font-size: 15px;
+        padding: 10px 20px;
+        background-color: #fd008f;
+        margin-right: 10px;
+        border-radius: 5px;
+      }
+      .header3:hover {
+        background-color: #ff004c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <img src="map_icon.png" alt="" width="35px" height="35px" />
+        </div>
+        <div>WEB GIS ภัทรพล ภาคแก้ว</div>
+        <div id="welcomeText"></div>
+      </div>
+      <div class="nav">
+        <div class="header2">
+          <a href="./addPoint.html">เพิ่มจุดลง DATABASE</a>
+        </div>
+        <div class="header2">
+          <a href="./aboutMe.html">แนะนำตัว</a>
+        </div>
+        <div class="header2">
+          <a href="./index.html">Logout</a>
+        </div>
+      </div>
+    </div>
+    <div class="map-section">
+      <div id="map"></div>
+    </div>
+    <!-- leaflet -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <!-- axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-ajax/2.1.0/leaflet.ajax.min.js"
+    ></script>
+    <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+
+    <!-- PapaParse (อ่าน CSV) -->
+    <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <!-- proj4 (ใช้แปลงพิกัด UTM เป็น LatLng) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.8.0/proj4.js"></script>
+    <script src="./script2.js"></script>
+    <script>
+      // ✅ ตรวจสอบสถานะล็อกอิน
+      const isLoggedIn = localStorage.getItem("isLoggedIn");
+      const username = localStorage.getItem("username");
+
+      if (isLoggedIn !== "true") {
+        // ถ้ายังไม่ได้ล็อกอิน ให้ redirect กลับไปหน้า login
+        alert("Please login first!");
+        window.location.href = "./index.html";
+      } else {
+        document.getElementById("welcomeText").textContent = username;
+      }
+
+      function logout() {
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("username");
+        window.location.href = "./index.html";
+      }
+    </script>
+  </body>
+</html>
